@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Kết quả đăng ký";
+}
+
+<h2>Kết quả đăng ký</h2>
+
+<p>Cảm ơn bạn @ViewBag.MSSV - @ViewBag.HoTen đã đăng ký chuyên ngành @ViewBag.ChuyenNganh</p>
+
+<p>Số lượng sinh viên đã đăng ký cùng ngành với bạn: @ViewBag.SameMajorCount</p>
+
+<a asp-action="Index" asp-controller="Student">Quay lại trang đăng ký</a>

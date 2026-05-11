@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Đăng ký chuyên ngành";
+}
+
+<h2>Đăng ký chuyên ngành</h2>
+
+<form method="post" asp-action="ShowKQ" asp-controller="Student">
+    <div class="mb-3">
+        <label for="MSSV" class="form-label">MSSV</label>
+        <input type="text" class="form-control" id="MSSV" name="MSSV" />
+    </div>
+
+    <div class="mb-3">
+        <label for="HoTen" class="form-label">Họ tên</label>
+        <input type="text" class="form-control" id="HoTen" name="HoTen" />
+    </div>
+
+    <div class="mb-3">
+        <label for="DiemTB" class="form-label">Điểm trung bình</label>
+        <input type="number" step="0.01" class="form-control" id="DiemTB" name="DiemTB" />
+    </div>
+
+    <div class="mb-3">
+        <label for="ChuyenNganh" class="form-label">Chuyên ngành</label>
+        <select class="form-control" id="ChuyenNganh" name="ChuyenNganh">
+            <option value="CNPM">CNPM</option>
+            <option value="HTTT">HTTT</option>
+            <option value="ANM">ANM</option>
+            <option value="TTNT">TTNT</option>
+            <option value="MMT">MMT</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Đăng ký</button>
+</form>
