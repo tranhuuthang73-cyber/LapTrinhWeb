@@ -1,0 +1,70 @@
+## Ignore Visual Studio temporary files, build results, and
+## user-specific files.
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono auto-generated files
+mono_crash.*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Re]leasePublic/
+x64/
+x86/
+build/
+bld/
+[Bin]/
+[Obj]/
+bin/
+obj/
+
+# Visual Studio 2015/2017 cache directory
+.vs/
+# Generated files
+Generated\ Files/
+
+# MSTest test Results
+[T]est[R]esult*/
+[B]uild[L]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-agent*
+
+# Output of the build process
+[Oo]ut/
+
+# Log files
+*.log
+*.sqlite
+
+# Diagnostic Device Log
+*.dlog
+
+# Crash Reports
+*.dmp
+
+# Packages
+*.nuget
+*.pkgdef
+
+# AppSettings secrets / local files
+appsettings.Development.json
+
+# Rider
+.idea/
+
+# OS-specific
+.DS_Store
+Thumbs.db

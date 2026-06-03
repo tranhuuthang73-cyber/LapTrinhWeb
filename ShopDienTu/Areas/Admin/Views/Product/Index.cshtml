@@ -1,0 +1,98 @@
+@model IEnumerable<ShopDienTu.Models.Product>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Admin Section -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-3 rounded-3 shadow-sm border border-light">
+        <div>
+            <h2 class="h4 text-primary fw-bold mb-1">
+                <i class="bi bi-box-seam me-2"></i>Quản lý sản phẩm
+            </h2>
+            <p class="text-muted small mb-0">Quản lý kho hàng, thông tin sản phẩm và phân loại</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
+            <i class="bi bi-plus-circle-fill"></i> Thêm mới sản phẩm
+        </a>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="text-nowrap">
+                        <tr>
+                            <th style="width: 10%;" class="text-center">Hình ảnh</th>
+                            <th style="width: 25%;">Tên sản phẩm</th>
+                            <th style="width: 15%;">Giá bán</th>
+                            <th style="width: 25%;">Mô tả sản phẩm</th>
+                            <th style="width: 13%;">Danh mục</th>
+                            <th style="width: 12%;" class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-center">
+                                        @if (item.ProductImages != null && item.ProductImages.Any())
+                                        {
+                                            <img src="@item.ProductImages.First().Url" class="rounded border" style="width: 55px; height: 55px; object-fit: cover;" alt="Product image" />
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-light rounded border d-flex align-items-center justify-content-center mx-auto" style="width: 55px; height: 55px;">
+                                                <i class="bi bi-image text-muted"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">@item.Name</div>
+                                        <span class="text-muted small">ID: #@item.Id</span>
+                                    </td>
+                                    <td class="text-danger fw-bold">@item.Price.ToString("N0") VNĐ</td>
+                                    <td>
+                                        <div class="text-muted text-truncate-2" style="max-width: 250px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.9rem;" title="@item.Description">
+                                            @item.Description
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1.5">
+                                            @item.Category?.Name
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1" title="Sửa">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info d-inline-flex align-items-center gap-1" title="Chi tiết">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" title="Xóa">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                    <span>Chưa có sản phẩm nào được tạo.</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
